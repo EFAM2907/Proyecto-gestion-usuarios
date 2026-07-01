@@ -1,4 +1,6 @@
 from menu import mostrar_menu
+from usuarios import mostrar_usuarios, agregar_usuario, buscar_usuario, actualizar_ciudad, eliminar_usuario
+from entradas import pedir_datos_usuario, pedir_nombre
 
 
 
@@ -8,42 +10,6 @@ usuarios = [
     {"nombre": "Angie", "edad": 21, "ciudad": "Medellín"},
     {"nombre": "Liliana", "edad": 39, "ciudad": "Yolombó"}
 ]
-
-
-
-
-def mostrar_usuarios(usuarios):
-    for usuario in usuarios:
-        print(f'{usuario["nombre"]} | {usuario["edad"]} | {usuario["ciudad"]}')    
-        
-def agregar_usuario(usuarios, nombre, edad, ciudad):
-    usuarios.append({'nombre': nombre, 'edad': edad, 'ciudad':ciudad})
-  
-def buscar_usuario(usuarios, nombre):
-    for usuario in usuarios:
-        if usuario['nombre'].lower()== nombre.lower():
-         return usuario
-    return None
-def actualizar_ciudad( nombre, ciudad):
-     nombre['ciudad'] = ciudad
-
-def eliminar_usuario(usuarios, usuario):
-    usuarios.remove(usuario)
-def pedir_datos_usuario():
-    nombre = input('Escribe el nombre de usuario: ')
-    while nombre.strip() == '':
-        print('nombre no valido')  
-        nombre = input('Escribe el nombre de usuario: ')
-    while True:
-          try:
-              edad = int(input('edad del usuario: '))
-              break
-          except:
-              print('deben ser numeros')
-              
-    ciudad = input('ciudad del usuario: ')
-    
-    return nombre, edad, ciudad          
 
 
 while True: 
@@ -57,7 +23,7 @@ while True:
       nombre,edad,ciudad = pedir_datos_usuario()
       agregar_usuario(usuarios,nombre, edad, ciudad)
   elif opcion == '3':
-      nombre = input('nombre de usuario: ').strip()
+      nombre = pedir_nombre()
       usuario = buscar_usuario(usuarios, nombre)
       if usuario is not None:
         print(f'{usuario["nombre"]} | {usuario["edad"]} | {usuario["ciudad"]}')
@@ -66,7 +32,7 @@ while True:
   elif opcion == '4':
       
       while True:
-          nombre = input('nombre de usuario: ').strip()
+          nombre = pedir_nombre()
           buscar_nombre = buscar_usuario(usuarios, nombre)
           ciudad = input('ciudad nueva: ').strip()
           if buscar_nombre is not None:
@@ -75,7 +41,7 @@ while True:
           else:
              print('Nombre no encontrado')
   elif opcion == '5':
-      nombre = input('nombre del usuario a elimar: ').strip()
+      nombre = pedir_nombre
       usuario = buscar_usuario(usuarios,nombre)
       if usuario is not None:
         eliminar_usuario(usuarios, usuario)
