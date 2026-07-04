@@ -1,15 +1,10 @@
 from menu import mostrar_menu
-from usuarios import mostrar_usuarios, agregar_usuario, buscar_usuario, actualizar_ciudad, eliminar_usuario
+from usuarios import mostrar_usuarios, agregar_usuario, buscar_usuario,cargar_usuarios, actualizar_ciudad, eliminar_usuario, guardar_usuarios
 from entradas import pedir_datos_usuario, pedir_nombre
 
+RUTA_USUARIOS= 'usuarios.json'
 
-
-
-usuarios = [
-    {"nombre": "Edwin", "edad": 24, "ciudad": "Medellín"},
-    {"nombre": "Angie", "edad": 21, "ciudad": "Medellín"},
-    {"nombre": "Liliana", "edad": 39, "ciudad": "Yolombó"}
-]
+usuarios = cargar_usuarios(RUTA_USUARIOS)
 
 
 while True: 
@@ -22,6 +17,7 @@ while True:
   elif opcion == '2':
       nombre,edad,ciudad = pedir_datos_usuario()
       agregar_usuario(usuarios,nombre, edad, ciudad)
+      guardar_usuarios(RUTA_USUARIOS, usuarios)
   elif opcion == '3':
       nombre = pedir_nombre()
       usuario = buscar_usuario(usuarios, nombre)
@@ -37,14 +33,18 @@ while True:
           ciudad = input('ciudad nueva: ').strip()
           if buscar_nombre is not None:
             actualizar_ciudad(buscar_nombre, ciudad)
+            guardar_usuarios(RUTA_USUARIOS, usuarios)
+
             break
           else:
              print('Nombre no encontrado')
   elif opcion == '5':
-      nombre = pedir_nombre
+      nombre = pedir_nombre()
       usuario = buscar_usuario(usuarios,nombre)
       if usuario is not None:
         eliminar_usuario(usuarios, usuario)
+        guardar_usuarios(RUTA_USUARIOS, usuarios)
+
       else:
           print('usuario no encontrado')
   elif opcion == '6':
